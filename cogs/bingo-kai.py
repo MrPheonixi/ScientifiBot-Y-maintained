@@ -260,7 +260,6 @@ class Bingo_kai(commands.Cog):
                         name="Vous ne l'avez jamais eu ! 🆕",
                         value="Il a été ajouté à votre Médallium. Faites `/medallium` pour le voir."
                     )
-                    await Cf.add(ctx.author.id, item, class_id, "medallium")
                 
                 yokai_embed.set_footer(text=f"{coin} utilisée !")
                 return await ctx.send(embed=yokai_embed)
