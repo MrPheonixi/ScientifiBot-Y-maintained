@@ -193,6 +193,18 @@
     "color" : "#78acff",
     "id" : "c0030",
     "proba" : 0.04
+    },
+    "Cadeau de Noël" :{
+    "name_en" : "Christmas present",
+    "color" : "#78acff",
+    "id" : "c0031",
+    "proba" : 0.15
+    },
+    "Pièce Noël" :{
+    "name_en" : "Christmas coin",
+    "color" : "#78acff",
+    "id" : "c0032",
+    "proba" : 0
     }
 }
 
