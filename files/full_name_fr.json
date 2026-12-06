@@ -4317,63 +4317,63 @@
   },
   "Hovernyan de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000461"
   },
   "Darabajoie de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000471"
   },
   "Brumella de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000464"
   },
   "Crânéidoscope de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000457"
   },
   "Octorgone de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000465"
   },
   "Camélia de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000458"
   },
   "Papana Split de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000467"
   },
   "Rugis de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000462"
   },
   "Bambinsupportable de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000459"
   },
   "Eddylapid de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000470"
   },
   "Corailline de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000466"
   },
   "Whisper (Sapin)": {
     "name_en": null,
-    "id": null
+    "id": "yf000469"
   },
   "Angélik de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000460"
   },
   "Komaventuriers de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000468"
   },
   "Tatinmarre de Noël": {
     "name_en": null,
-    "id": null
+    "id": "yf000463"
   },
   "Enma Automnal": {
     "name_en": null,
@@ -4454,5 +4454,25 @@
   "Morféa Automnale": {
     "name_en": null,
     "id": null
+  },
+  "Onigirix réincarné" : {
+    "name-en" : null,
+    "id" : "yf000472"
+  },
+  "Whisshogun" : {
+    "name-en" : null,
+    "id" : "yf000473"
+  },
+  "Oubi" : {
+    "name-en" : null,
+    "id" : "yf000474"
+  },
+  "Le dernier Komuraï" : {
+    "name-en" : null,
+    "id" : "yf000475"
+  },
+  "Sabrille corrompu" : {
+    "name-en" : null,
+    "id" : "yf000476"
   }
 }
