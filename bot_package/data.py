@@ -176,10 +176,19 @@ with open("./files/yokai_event.json") as yokai_event_list:
 
 yokai_event_list = open_json("./files/yokai_event_list.json")
 
+def get_yokai_info(name):
+    for yokai_group in (yokai_data, yokai_event_data):
+        for group_data in yokai_group.values():
+            if name in group_data["yokai_list"]:
+                return group_data
+    return None
+
 current_event = open_json("./files/current_event.json")["current_event"]
 
 if current_event != None:
-    list_len["SpecialS"] -= len(yokai_event_data[current_event]["yokai_list"])
+    special_yokai = set(yokai_data["SpecialS"]["yokai_list"])
+    event_yokai_in_special = set(yokai_event_data[current_event]["yokai_list"]) & special_yokai
+    list_len["SpecialS"] -= len(event_yokai_in_special)
 
 
 trophe_data = open_json("./files/trophe.json")

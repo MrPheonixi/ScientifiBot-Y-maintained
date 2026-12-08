@@ -85,8 +85,6 @@ class shop(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
-    
-
 
     @commands.hybrid_command(name="shop")
     async def shop(self, ctx, page:str ="1"):

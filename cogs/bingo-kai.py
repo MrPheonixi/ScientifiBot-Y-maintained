@@ -229,14 +229,16 @@ class Bingo_kai(commands.Cog):
                     description=f"Félicitations il est de rang **{class_name}**",
                     color=discord.Color.from_str(data.yokai_data[class_id]["color"])
                 )
-                yokai_embed.set_thumbnail(url=data.image_link[class_id])
+                if class_id in data.image_link:
+                    yokai_embed.set_thumbnail(url=data.image_link[class_id])
         
 
                 #define the id and so the api request to the image
         
                 id = data.yokai_list_full.get(item, {}).get("id", None)
-                yokai_embed.set_image(url=f"https://slimepunk.fr/bello/sby/{id}.png")
-                if id == None :
+                if id:
+                    yokai_embed.set_image(url=f"https://slimepunk.fr/bello/sby/{id}.png")
+                else:
                     yokai_embed.add_field(name="Image non disponible ! 😢", inline=False, value="En effet, nous ne possédons pas l'image de tous les Yo-kai, mais l'équipe travaille pour les apporter au complet et au plus vite.")
 
 
@@ -260,7 +262,6 @@ class Bingo_kai(commands.Cog):
                         name="Vous ne l'avez jamais eu ! 🆕",
                         value="Il a été ajouté à votre Médallium. Faites `/medallium` pour le voir."
                     )
-                    await Cf.add(ctx.author.id, item, class_id, "medallium")
                 
                 yokai_embed.set_footer(text=f"{coin} utilisée !")
                 return await ctx.send(embed=yokai_embed)

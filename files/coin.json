@@ -193,6 +193,12 @@
     "color" : "#78acff",
     "id" : "c0030",
     "proba" : 0
+    },
+    "Pièce Noël" :{
+        "name_en" : "christmas coin",
+        "color" : "",
+        "id" : "",
+        "proba" : 0
     }
 
 

@@ -3,7 +3,7 @@
         "Jibanyan" : ["yokai","D"],
         "Malmidal" : ["yokai","E"],
         "Result" : {
-            "Épynian" : ["yokai","B"]
+            "Épinyan" : ["yokai","B"]
         }
     },
     "Jibanyan,Loubarbare":{
@@ -193,7 +193,7 @@
         }
     },
     "Shogunyan,Whisper":{
-        "Jibanyan" : ["yokai","Légendaire"],
+        "Shogunyan" : ["yokai","Légendaire"],
         "Whisper" : ["yokai","C"],
         "Result" : {
             "Whisshogun" : ["yokai","Légendaire"]

@@ -64,14 +64,15 @@ class Search(commands.Cog):
         if yokai:
             inv = await Cf.get_inv(ctx.author.id)
             have = query in inv
-            yokai_data = data.yokai_data
-        
-            #find the class
-            for c in yokai_data:
-                if query in yokai_data[c]["yokai_list"]:
-                    class_name = yokai_data[c]["class_name"]
-                    class_id = yokai_data[c]["class_id"]
-                    color = yokai_data[c]["color"]
+            yokai_info = data.get_yokai_info(query)
+            if yokai_info is None:
+                return await ctx.send(
+                    f"❌ Les informations de rang de '{query}' sont indisponibles.",
+                    ephemeral=True,
+                )
+            class_name = yokai_info["class_name"]
+            class_id = yokai_info["class_id"]
+            color = yokai_info["color"]
                 
             number = 1
             have_it = False
@@ -103,13 +104,11 @@ class Search(commands.Cog):
                 yokai_embed.add_field(name="Obtenable via", value="> /bingo-kai\n"+"\n".join(locations), inline=False)
             else:
                 yokai_embed.add_field(name="Obtenable via", value="> /bingo-kai", inline=False)
-            try:
-                yokai_id = data.yokai_list_full[query]["id"]
-            except:
-                yokai_id = None
-                
-            yokai_embed.set_image(url=f"https://slimepunk.fr/bello/sby/{yokai_id}.png")
-            yokai_embed.set_thumbnail(url=data.image_link[class_id])
+            yokai_id = data.yokai_list_full.get(query, {}).get("id")
+            if yokai_id:
+                yokai_embed.set_image(url=f"https://slimepunk.fr/bello/sby/{yokai_id}.png")
+            if class_id in data.image_link:
+                yokai_embed.set_thumbnail(url=data.image_link[class_id])
             return await ctx.send(embed=yokai_embed)
                 
                 
