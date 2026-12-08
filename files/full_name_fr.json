@@ -3913,11 +3913,11 @@
   },
   "Octorgone (Lightside)": {
     "name_en": null,
-    "id": "yf000337"
+    "id": "yf000338"
   },
   "Octorgone (Shadowside)": {
     "name_en": null,
-    "id": "yf000338"
+    "id": "yf000337"
   },
   "Tsuchinoko (Shadowside)": {
     "name_en": null,
@@ -4205,110 +4205,266 @@
   },
   "Kuroi Kyuubi": {
     "name_en": null,
-    "id": null
+    "id": "yf000453"
   },
   "Kuroi Octorgone": {
     "name_en": null,
-    "id": null
+    "id": "yf000454"
   },
   "Jibanyan halloween": {
     "name_en": null,
-    "id": null
+    "id": "yf000451"
   },
   "Octorgone Effrayant (Horror Orochi)": {
     "name_en": null,
-    "id": null
+    "id": "yf000455"
   },
   "Shogunyan Halloween (Goku Bushinyan)": {
     "name_en": null,
-    "id": null
+    "id": "yf000456"
   },
   "Zazel (Vampire)": {
     "name_en": null,
-    "id": null
+    "id": "yf000429"
   },
   "Fielippine (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000430"
   },
   "Dracunyan (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000431"
   },
   "Robonoko (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000432"
   },
   "Indiana Jaws (Momie)": {
     "name_en": null,
-    "id": null
+    "id": "yf000433"
   },
   "Goku Blizzaria (Goku Fubuki-hime)": {
     "name_en": null,
-    "id": null
+    "id": "yf000434"
   },
   "Faustille (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000435"
   },
   "Chauvekipeut (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000436"
   },
   "Hallowhis": {
     "name_en": null,
-    "id": null
+    "id": "yf000437"
   },
   "Dente (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000438"
   },
   "M. Spioche (Loup-garou)": {
     "name_en": null,
-    "id": null
+    "id": "yf000439"
   },
   "Zombigoût (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000440"
   },
   "Goku Noko (Goku Tsuchinoko)": {
     "name_en": null,
-    "id": null
+    "id": "yf000441"
   },
   "Goku Fouétar (Goku Namahage)": {
     "name_en": null,
-    "id": null
+    "id": "yf000442"
   },
   "Hovernyan Cao Cao (Citrouille)": {
     "name_en": null,
-    "id": null
+    "id": "yf000443"
   },
   "Komami (Sorcière)": {
     "name_en": null,
-    "id": null
+    "id": "yf000444"
   },
   "Komajiro (Loup-garou)": {
     "name_en": null,
-    "id": null
+    "id": "yf000445"
   },
   "Komasan (Sorcier)": {
     "name_en": null,
-    "id": null
+    "id": "yf000446"
   },
   "Insomnelle (Sorcière)": {
     "name_en": null,
-    "id": null
+    "id": "yf000447"
   },
   "Damona (Halloween)": {
     "name_en": null,
-    "id": null
+    "id": "yf000448"
   },
   "Usapyon (Diablotin)": {
     "name_en": null,
-    "id": null
+    "id": "yf000449"
   },
   "Nyansès II (Halloween)": {
     "name_en": null,
+    "id": "yf000450"
+  },
+  "Hovernyan de Noël": {
+    "name_en": null,
+    "id": "yf000461"
+  },
+  "Darabajoie de Noël": {
+    "name_en": null,
+    "id": "yf000471"
+  },
+  "Brumella de Noël": {
+    "name_en": null,
+    "id": "yf000464"
+  },
+  "Crânéidoscope de Noël": {
+    "name_en": null,
+    "id": "yf000457"
+  },
+  "Octorgone de Noël": {
+    "name_en": null,
+    "id": "yf000465"
+  },
+  "Camélia de Noël": {
+    "name_en": null,
+    "id": "yf000458"
+  },
+  "Papana Split de Noël": {
+    "name_en": null,
+    "id": "yf000467"
+  },
+  "Rugis de Noël": {
+    "name_en": null,
+    "id": "yf000462"
+  },
+  "Bambinsupportable de Noël": {
+    "name_en": null,
+    "id": "yf000459"
+  },
+  "Eddylapid de Noël": {
+    "name_en": null,
+    "id": "yf000470"
+  },
+  "Corailline de Noël": {
+    "name_en": null,
+    "id": "yf000466"
+  },
+  "Whisper (Sapin)": {
+    "name_en": null,
+    "id": "yf000469"
+  },
+  "Angélik de Noël": {
+    "name_en": null,
+    "id": "yf000460"
+  },
+  "Komaventuriers de Noël": {
+    "name_en": null,
+    "id": "yf000468"
+  },
+  "Tatinmarre de Noël": {
+    "name_en": null,
+    "id": "yf000463"
+  },
+  "Enma Automnal": {
+    "name_en": null,
     "id": null
+  },
+  "Le dernier Nyanmuraï Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Maginyan Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Kyubi Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Komasan (Cueilleur)": {
+    "name_en": null,
+    "id": null
+  },
+  "Camélia Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Jibanyan (Cueilleur)": {
+    "name_en": null,
+    "id": null
+  },
+  "Damona Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Alpinella (Mi-saison)": {
+    "name_en": null,
+    "id": null
+  },
+  "Camaïeul Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Komasan Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Tengu Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Alpinella Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Automnyan": {
+    "name_en": null,
+    "id": null
+  },
+  "Ange garudien Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Appak Automnal": {
+    "name_en": null,
+    "id": null
+  },
+  "Sabruine (Cueilleuse)": {
+    "name_en": null,
+    "id": null
+  },
+  "Cymbaline Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Champinyan": {
+    "name_en": null,
+    "id": null
+  },
+  "Morféa Automnale": {
+    "name_en": null,
+    "id": null
+  },
+  "Whisshogun" : {
+    "name-en" : null,
+    "id" : "yf000473"
+  },
+  "Oubi" : {
+    "name-en" : null,
+    "id" : "yf000474"
+  },
+  "Le dernier Komuraï" : {
+    "name-en" : null,
+    "id" : "yf000475"
+  },
+  "Sabrille corrompu" : {
+    "name-en" : null,
+    "id" : "yf000476"
   }
 }

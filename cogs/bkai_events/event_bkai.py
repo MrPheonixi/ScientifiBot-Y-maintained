@@ -114,12 +114,12 @@ class Terrheure():
                     gifted_coin = random.choice(loot[recompense]["coin_list"])
                     phrase = f"{reward["amount"]} {gifted_coin}"
                     for id in view.users_in:
-                        await Cf.add(id, gifted_coin,"coin","bag", amount=reward["amount"])
+                        await Cf.add(id, gifted_coin,"coin","bag", number=reward["amount"])
 
                 # if reward is yokail (yokai list)
                 # choose a random yokai in this list and give him
                 # use a shorter version of give in admin cog
-                elif reward["type"] == "yokail":
+                elif reward["type"] == "yokair":
                     gifted_yokai = random.choice(reward["yokai_list"])
                     phrase = f"le yokai {gifted_yokai} de rang {reward["rang"]}"
                     for id in view.users_in:
