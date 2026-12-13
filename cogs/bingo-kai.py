@@ -512,8 +512,7 @@ class Bingo_kai(commands.Cog):
         if equipped_treasure:
             yokai_embed.set_footer(text=f"{equipped_treasure} utilisé !")
         else:
-            message = random.choice(["La V8 est là !", "Tips: tu peux maintenant trade des objets et trésors, fait `/help Trade`", "/bkai-gagnant, mais où peut-on bien obtenir cette pièce 👀"])
-            yokai_embed.set_footer(text=message)
+            yokai_embed.set_footer(text=random.choice(data.bkai_footers))
                 
         
         await ctx.send(embed=yokai_embed)

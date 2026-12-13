@@ -1,6 +1,7 @@
 import os
 import asyncio
 import json
+import random as r
 
 
 """
@@ -175,6 +176,8 @@ def get_yokai_info(name):
             if name in group_data["yokai_list"]:
                 return group_data
     return None
+
+bkai_footers = open_json("./files/message/bkai-footer.json")    
 
 current_event = open_json("./files/current_event.json")["current_event"]
 index_event = {"Halloween":12,"Noël":13,"St-Valentin":14,"Printemps":15,"Pâques":16,"Estival":17,"Automne":18}

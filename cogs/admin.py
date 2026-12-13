@@ -892,6 +892,39 @@ class Admin_command(commands.Cog):
             await Cf.add(user.id,yokai,yokai_rang,"medallium",number=file_content["yokai"][yokai])
         await ctx.send(f"Terminé\n-# oui j'avais la flemme de faire un beau embed")
 
+    
+    methode=Literal["view","add","trash"]
+    @commands.hybrid_command(name="footer")
+    @Check.is_in_dev_team()
+    async def footers(self, ctx:commands.Context, method: methode, arg: discord.Message = None):
+        if method=="view":
+            footer=data.bkai_footers
+            view_embed=discord.Embed(title="Footer view",
+                                     description="voici la liste des footer pour le trash il faut se servir du numéro")
+            for i in range(len(footer)):
+                view_embed.add_field(name=str(i),
+                                     value=footer[i])
+            return await ctx.send(embeds=view_embed) 
+        
+        elif method=="add:":
+            cont=arg.content
+            footer.append(cont)
+            data.save_json("./files/message/bkai-footer.json",footer)
+            return await ctx.send(f"l'élement '{cont}' a bien été ajouté")
+        
+        elif method=="trash":
+            if arg:
+                footer=data.bkai_footers
+                try:
+                    supr=footer.pop(int(arg))
+                    data.save_json("./files/message/bkai-footer.json",footer)
+                    return await ctx.send(f"l'élément '{supr}' a bien été supprimé")                
+                except:
+                    return await ctx.send("tu t'est ptet trompé")
+                
+            else:
+                return await ctx.send("merci de bien mettre un lien vers un message")
+
 
 async def setup(bot : commands.Bot ) -> None:
     await bot.add_cog(Admin_command(bot))
