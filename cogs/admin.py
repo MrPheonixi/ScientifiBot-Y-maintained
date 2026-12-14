@@ -925,6 +925,22 @@ class Admin_command(commands.Cog):
             else:
                 return await ctx.send("merci de bien mettre un lien vers un message")
 
+    methoda=Literal["view","change","trash"]
+    @commands.hybrid_command(name="announce_settings")
+    @Check.is_in_dev_team()
+    async def announce(self, ctx:commands.Context, method: methoda, arg: discord.Message = None):
+        ann = data.announce
+        if method=="change":
+            mess=ann["announce"]=arg.content
+            return await ctx.send(f"le message a bien était changé ainsi que les stats lié\nMessage :\n{mess}")
+        elif method=="trash":
+            ann["announce"]=""
+            ann["view"]=[]
+            data.save_json("./files/message/announce.json",ann)
+            return await ctx.send("l'annonce a bien était supprimer est n'est désormais plus visible")
+        elif method=="view":
+            mess=f"||{len(ann["view"])}|| personne on vue l'annonce \nAnnonce :\n{ann["announce"]}"
+            return await ctx.send(mess)
 
 async def setup(bot : commands.Bot ) -> None:
     await bot.add_cog(Admin_command(bot))

@@ -202,37 +202,6 @@ async def smart_match(s1: str, s2: str) -> bool:
     return ratio > 0.85  # Adjust threshold as needed
 
 
-async def manage_cooldown(user_id: int, check_only: bool = False) -> bool:
-    """Manage the cooldown list for goodbye message
-    
-    Args:
-        user_id (int): The user to check/add
-        check_only (bool, optional): Only check if user exists. Defaults to False.
-    
-    Returns:
-        bool: True if user has seen message, False if not
-    """
-    try:
-        with open("./files/cooldownlist.json", "r") as f:
-            cooldown_list = json.load(f)
-    except:
-        cooldown_list = {}
-
-    # Check if user exists
-    if str(user_id) in cooldown_list:
-        return True
-
-    # If check_only, don't modify file
-    if check_only:
-        return False
-
-    # Add user and save
-    cooldown_list[str(user_id)] = True
-    with open("./files/cooldownlist.json", "w") as f:
-        json.dump(cooldown_list, f, indent=2)
-    return False
-
-
 async def get_midnight():
     """
     A function that return the time at midnight

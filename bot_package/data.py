@@ -177,7 +177,8 @@ def get_yokai_info(name):
                 return group_data
     return None
 
-bkai_footers = open_json("./files/message/bkai-footer.json")    
+bkai_footers = open_json("./files/message/bkai-footer.json")
+announce= open_json("./files/message/announce.json")    
 
 current_event = open_json("./files/current_event.json")["current_event"]
 index_event = {"Halloween":12,"Noël":13,"St-Valentin":14,"Printemps":15,"Pâques":16,"Estival":17,"Automne":18}

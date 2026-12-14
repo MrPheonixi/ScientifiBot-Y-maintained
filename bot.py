@@ -18,6 +18,8 @@ import time
 #import form the bot packagex   
 from bot_package import Error_manager
 from bot_package.Queue_manager import Queue
+import bot_package.Custom_func as cf
+import bot_package.data as data
 
 #import discord stuff
 import discord
@@ -261,16 +263,29 @@ class DiscordBot(commands.Bot):
                     f"Executed {executed_command} command by {context.author} (ID: {context.author.id}) in DMs"
                 )
 
-        """# Check if user has already seen the message
-        from bot_package.Custom_func import manage_cooldown
-        if await manage_cooldown(context.author.id, check_only=True):
+        # Check if user has already seen the message
+
+
+        if await cf.manage_announce(context.author.id, check_only=True):
             return
 
-        # Add user to cooldown and send message
-        await manage_cooldown(context.author.id)
+
+        cooldown_list = data.announce
+
+        # Check if user exists
+        if context.author.id in cooldown_list["view"]:
+            return None
+        else:
+            cooldown_list["view"].append(context.author.id)
+            data.save_json("./files/cooldownlist.json", cooldown_list)
+            if not cooldown_list["announce"]=="":
+                return await context.send(cooldown_list["announce"],ephemeral=True)
+            else:
+                return None
         
-        message = ("")
-        await context.send(message, ephemeral=True)"""
+
+
+
         
     async def on_command_error(self, context: Context, error) -> None:
         """
