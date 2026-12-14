@@ -942,5 +942,75 @@ class Admin_command(commands.Cog):
             mess=f"||{len(ann["view"])}|| personne on vue l'annonce \nAnnonce :\n{ann["announce"]}"
             return await ctx.send(mess)
 
+    @commands.hybrid_command(name="debug_yokai")
+    @Check.is_in_dev_team()
+    @app_commands.autocomplete(targetrank=class_autcomplete)
+    async def debug_yokai(self, ctx:commands.Context, yk:str, targetrank:str ,user: discord.User = None):
+        """Change le rang d'un Yo-kai dans tous les Médalliums, ou celui d'un utilisateur."""
+        target_rank_id = targetrank
+        if target_rank_id not in data.yokai_data:
+            target_rank_id = await Cf.classid_to_class(targetrank, True)
+        if target_rank_id not in data.yokai_data:
+            return await ctx.send("Le rang fourni n'est pas valide.", ephemeral=True)
+
+        user_ids = [user.id] if user is not None else await Cf.get_all_player_ids()
+        if not user_ids:
+            return await ctx.send("Aucun Médallium à modifier.", ephemeral=True)
+
+        updates = []
+        unchanged = 0
+        for user_id in user_ids:
+            inv = await Cf.get_inv(user_id)
+            if yk not in inv:
+                continue
+
+            entry = inv[yk]
+            if not isinstance(entry, list) or not entry or entry[0] not in data.yokai_data:
+                return await ctx.send(
+                    f"Entrée invalide pour **{yk}** dans le Médallium de <@{user_id}>. "
+                    "Aucune modification effectuée.",
+                    ephemeral=True,
+                )
+
+            current_rank_id = entry[0]
+            if current_rank_id == target_rank_id:
+                unchanged += 1
+                continue
+
+            current_count = inv.get(current_rank_id)
+            target_count = inv.get(target_rank_id, 0)
+            if (
+                not isinstance(current_count, int)
+                or current_count < 1
+                or not isinstance(target_count, int)
+                or target_count < 0
+            ):
+                return await ctx.send(
+                    f"Compteurs de rang invalides dans le Médallium de <@{user_id}>. "
+                    "Aucune modification effectuée.",
+                    ephemeral=True,
+                )
+
+            entry[0] = target_rank_id
+            inv[current_rank_id] = current_count - 1
+            inv[target_rank_id] = target_count + 1
+            updates.append((user_id, inv))
+
+        if not updates and not unchanged:
+            target = f"de {user.mention}" if user is not None else "des utilisateurs"
+            return await ctx.send(f"**{yk}** n'a pas été trouvé dans le Médallium {target}.", ephemeral=True)
+
+        for user_id, inv in updates:
+            await Cf.save_inv(inv, user_id)
+
+        self.bot.logger.warning(
+            msg=f"{ctx.author.name} a changé le rang de {yk} en {target_rank_id} "
+            f"dans {len(updates)} Médallium(s)"
+        )
+        return await ctx.send(
+            f"Rang de **{yk}** changé en **{target_rank_id}** dans "
+            f"{len(updates)} Médallium(s)."
+            + (f" {unchanged} déjà au rang demandé." if unchanged else "")
+        )
 async def setup(bot : commands.Bot ) -> None:
     await bot.add_cog(Admin_command(bot))
