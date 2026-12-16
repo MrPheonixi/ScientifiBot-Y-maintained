@@ -168,6 +168,7 @@ daily_shop = open_json("./files/daily_shop.json")
 
 fusion = open_json("./files/fusion.json")
 
+yokai_event_data = open_json("./files/yokai_event.json")
 yokai_event_list = open_json("./files/yokai_event_list.json")
 
 def get_yokai_info(name):
