@@ -262,7 +262,7 @@ class DiscordBot(commands.Bot):
                 self.logger.info(
                     f"Executed {executed_command} command by {context.author} (ID: {context.author.id}) in DMs"
                 )
-
+        else:
             announcement = data.announce
             if not announcement["announce"] or context.author.id in announcement["view"]:
                 return None
