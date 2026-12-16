@@ -896,45 +896,53 @@ class Admin_command(commands.Cog):
     methode=Literal["view","add","trash"]
     @commands.hybrid_command(name="footer")
     @Check.is_in_dev_team()
-    async def footers(self, ctx:commands.Context, method: methode, arg: discord.Message = None):
+    async def footers(self, ctx:commands.Context, method: methode, arg: str = None):
         if method=="view":
             footer=data.bkai_footers
-            view_embed=discord.Embed(title="Footer view",
-                                     description="voici la liste des footer pour le trash il faut se servir du numéro")
-            text=""
-            for i in range(len(footer)):
-                text+=f"str(i) :\n",
-                text+=f" {footer[i]}\n"
-            view_embed.add_field(name="footer : ",
-                                 value=text)
-            return await ctx.send(embeds=view_embed) 
-        
-        elif method=="add:":
-            cont=arg.content
-            footer.append(cont)
+            lines=[f"{i} : {text}" for i, text in enumerate(footer)]
+            if not lines:
+                lines=["Aucun footer enregistré."]
+            text="\n".join(lines)
+            view_embed=discord.Embed(
+                title="Footer view",
+                description=f"voici la liste des footer pour le trash il faut se servir du numéro\n\n{text}",
+            )
+            return await ctx.send(embed=view_embed)
+
+        elif method=="add":
+            if not arg:
+                return await ctx.send("merci de fournir le texte du footer")
+            footer=data.bkai_footers
+            footer.append(arg)
             data.save_json("./files/message/bkai-footer.json",footer)
-            return await ctx.send(f"l'élement '{cont}' a bien été ajouté")
+            return await ctx.send(f"l'élement '{arg}' a bien été ajouté")
         
         elif method=="trash":
             if arg:
                 footer=data.bkai_footers
                 try:
                     supr=footer.pop(int(arg))
-                    data.save_json("./files/message/bkai-footer.json",footer)
-                    return await ctx.send(f"l'élément '{supr}' a bien été supprimé")                
-                except:
-                    return await ctx.send("tu t'est ptet trompé")
+                except ValueError:
+                    return await ctx.send("l'index du footer doit être un nombre")
+                except IndexError:
+                    return await ctx.send("aucun footer ne correspond à cet index")
+                data.save_json("./files/message/bkai-footer.json",footer)
+                return await ctx.send(f"l'élément '{supr}' a bien été supprimé")
                 
             else:
-                return await ctx.send("merci de bien mettre un lien vers un message")
+                return await ctx.send("merci de fournir l'index du footer à supprimer")
 
     methoda=Literal["view","change","trash"]
     @commands.hybrid_command(name="announce_settings")
     @Check.is_in_dev_team()
-    async def announce(self, ctx:commands.Context, method: methoda, arg: discord.Message = None):
+    async def announce(self, ctx:commands.Context, method: methoda, arg: str = None):
         ann = data.announce
         if method=="change":
-            mess=ann["announce"]=arg.content
+            if not arg:
+                return await ctx.send("merci de fournir le texte de l'annonce")
+            mess=ann["announce"]=arg
+            ann["view"]=[]
+            data.save_json("./files/message/announce.json",ann)
             return await ctx.send(f"le message a bien était changé ainsi que les stats lié\nMessage :\n{mess}")
         elif method=="trash":
             ann["announce"]=""
@@ -942,7 +950,9 @@ class Admin_command(commands.Cog):
             data.save_json("./files/message/announce.json",ann)
             return await ctx.send("l'annonce a bien était supprimer est n'est désormais plus visible")
         elif method=="view":
-            mess=f"||{len(ann["view"])}|| personne on vue l'annonce \nAnnonce :\n{ann["announce"]}"
+            views=len(ann["view"])
+            announcement=ann["announce"]
+            mess=f"||{views}|| personne on vue l'annonce \nAnnonce :\n{announcement}"
             return await ctx.send(mess)
 
     @commands.hybrid_command(name="debug_yokai")

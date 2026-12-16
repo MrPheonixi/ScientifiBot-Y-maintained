@@ -263,19 +263,13 @@ class DiscordBot(commands.Bot):
                     f"Executed {executed_command} command by {context.author} (ID: {context.author.id}) in DMs"
                 )
 
-        # Check if user has already seen the message
-        cooldown_list = data.announce
-
-        # Check if user exists
-        if context.author.id in cooldown_list["view"]:
+        announcement = data.announce
+        if not announcement["announce"] or context.author.id in announcement["view"]:
             return None
-        else:
-            cooldown_list["view"].append(context.author.id)
-            data.save_json("./files/cooldownlist.json", cooldown_list)
-            if not cooldown_list["announce"]=="":
-                return await context.send(cooldown_list["announce"],ephemeral=True)
-            else:
-                return None
+
+        announcement["view"].append(context.author.id)
+        data.save_json("./files/message/announce.json", announcement)
+        return await context.send(announcement["announce"], ephemeral=True)
         
 
 
