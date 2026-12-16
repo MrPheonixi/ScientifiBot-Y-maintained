@@ -2821,5 +2821,12 @@
         "id": "i1114",
         "type": "obj",
         "desc": "pas de description"
+    },
+    "Token secret":{
+        "name_en": "secret token",
+        "id":"i1115",
+        "type":"obj",
+        "desc":"Un token ultra secret qui permet des chose stylé.\n-# toute ressemblance avec un objet célèbre d'un autre jeux vidéo serai fortuite."
+    
     }
 }
