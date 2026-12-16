@@ -72,7 +72,7 @@ class Help(commands.Cog, name="help"):
 
             # Ajoute des informations sur l'auteur
             emb.add_field(name="À propos", value=f"Le bot est la création de {owner} (Idées/direction)\n")
-            emb.add_field(name="Contribuer ?", value="En effet, le bot est open source et ouvert à la contribution: [lien du github](INSERRER LIEN)\n-# Il est écrit en python, basé sur discord.py", inline=False)
+            emb.add_field(name="Contribuer ?", value="En effet, le bot est open source et ouvert à la contribution: [lien du github](https://github.com/MrPheonixi/ScientifiBot-Y-maintained)\n-# Il est écrit en python, basé sur discord.py", inline=False)
             emb.add_field(name="Serveur discord de support :", value=f"{serv_discord}", inline=False)
             emb.set_footer(text=f"bot version {version}")
 
