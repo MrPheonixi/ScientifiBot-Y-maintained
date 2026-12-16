@@ -901,9 +901,12 @@ class Admin_command(commands.Cog):
             footer=data.bkai_footers
             view_embed=discord.Embed(title="Footer view",
                                      description="voici la liste des footer pour le trash il faut se servir du numéro")
+            text=""
             for i in range(len(footer)):
-                view_embed.add_field(name=str(i),
-                                     value=footer[i])
+                text+=f"str(i) :\n",
+                text+=f" {footer[i]}\n"
+            view_embed.add_field(name="footer : ",
+                                 value=text)
             return await ctx.send(embeds=view_embed) 
         
         elif method=="add:":

@@ -264,12 +264,6 @@ class DiscordBot(commands.Bot):
                 )
 
         # Check if user has already seen the message
-
-
-        if await cf.manage_announce(context.author.id, check_only=True):
-            return
-
-
         cooldown_list = data.announce
 
         # Check if user exists
