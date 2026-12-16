@@ -263,13 +263,12 @@ class DiscordBot(commands.Bot):
                     f"Executed {executed_command} command by {context.author} (ID: {context.author.id}) in DMs"
                 )
 
-        announcement = data.announce
-        if not announcement["announce"] or context.author.id in announcement["view"]:
-            return None
-
-        announcement["view"].append(context.author.id)
-        data.save_json("./files/message/announce.json", announcement)
-        return await context.send(announcement["announce"], ephemeral=True)
+            announcement = data.announce
+            if not announcement["announce"] or context.author.id in announcement["view"]:
+                return None
+            announcement["view"].append(context.author.id)
+            data.save_json("./files/message/announce.json", announcement)
+            return await context.send(announcement["announce"], ephemeral=True)
         
 
 
