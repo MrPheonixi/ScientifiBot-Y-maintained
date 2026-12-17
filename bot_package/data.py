@@ -78,6 +78,9 @@ with open("./files/yokai_list.json") as yokai_list:
 class_list = ['E', 'D', 'C', 'B', 'A', 'S', 'LegendaryS', "treasureS", "SpecialS", 'DivinityS', "Boss", "Shiny","Halloween","Noël","St-Valentin","Printemps","Pâques","Estival","Automne","Autre"]
 proba_list = [0.4165, 0.2, 0.12, 0.12, 0.08, 0.04, 0.0075, 0.0075, 0.0075, 0.005, 0.0025, 0.0010, 0, 0, 0, 0, 0, 0, 0, 0]
 #                E     D     C     B     A     S      L       t       Sp      D       B      Sh
+proba_boost= [0.0, 0.2, 0.12, 0.15, 0.10, 0.5, 0.4, 0.3, 0.2, 0.1, 0.1, 0.07, 0, 0, 0, 0, 0, 0, 0, 0]
+#              E    D    C     B     A     S    L    t   Sp    D    B     Sh
+
 golden_proba_list = [0.0, 0.0, 0.0, 0.3, 0.25, 0.2, 0.10, 0.10, 0.005, 0.025, 0.01, 0.01, 0, 0, 0, 0, 0, 0, 0, 0]
 #                     E    D    C    B     A    S    L      t     Sp     D      B    Sh
 #Get the full list
@@ -181,12 +184,13 @@ def get_yokai_info(name):
 bkai_footers = open_json("./files/message/bkai-footer.json")
 announce= open_json("./files/message/announce.json")    
 
-current_event = open_json("./files/current_event.json")["current_event"]
+current_event = open_json("./files/current_event.json")
 index_event = {"Halloween":12,"Noël":13,"St-Valentin":14,"Printemps":15,"Pâques":16,"Estival":17,"Automne":18}
-if current_event != []:
+active_events = current_event.get("current_event", []) if isinstance(current_event, dict) else current_event
+if active_events:
     proba_list[8] -= 0.0025
-    for event in current_event:
-        proba_list[index_event[event]] += 0.0025/len(current_event)
+    for event in active_events:
+        proba_list[index_event[event]] += 0.0025/len(active_events)
 
 
 trophe_data = open_json("./files/trophe.json")

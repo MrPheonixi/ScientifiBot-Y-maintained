@@ -440,7 +440,10 @@ class Bingo_kai(commands.Cog):
                     return await ctx.send(embed=yokai_embed)
                 
 
-        Yokai_choice, class_name, class_id = await Cf.generateRandomYokai(ctx,proba = data.proba_list.copy(), treasure = True)
+        proba = data.proba_list.copy()
+        if "boost_bkai" in data.current_event.get("event_sup", []):
+            proba = data.proba_boost.copy()
+        Yokai_choice, class_name, class_id = await Cf.generateRandomYokai(ctx,proba=proba, treasure=True)
         await Cf.api_post_pull(ctx.author.id, Yokai_choice, class_id, "pull", ctx.author.name)
 
         

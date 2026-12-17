@@ -830,8 +830,7 @@ class Admin_command(commands.Cog):
         """
         Permet de commencer l'évènement spécifié
         """
-        data.current_event.append(event)
-        current_event = data.open_json("./files/current_event.json")
+        current_event = data.current_event["current_event"]
         current_event["current_event"].append(event)
         data.save_json("./files/current_event.json", current_event)
         embed = discord.Embed(
@@ -854,8 +853,8 @@ class Admin_command(commands.Cog):
         """
         Permet de terminer l'évènement sélectionné.
         """
-        data.current_event.remove(event)
-        current_event = data.open_json("./files/current_event.json")
+        current_event = data.current_event
+        current_event["current_event"].remove(event)
         current_event["current_event"] = data.current_event
         data.save_json("./files/current_event.json",current_event)
         embed = discord.Embed(
@@ -871,9 +870,10 @@ class Admin_command(commands.Cog):
         """
         current_event = data.current_event
         events=""
-        for event in current_event:
+        for event in current_event["current_event"]+current_event["event_sup"]:
             events+=f"{event} "
         embed = discord.Embed(title = f"Event: {events}")
+
         return await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="import_event_inv")
@@ -952,7 +952,7 @@ class Admin_command(commands.Cog):
         elif method=="view":
             views=len(ann["view"])
             announcement=ann["announce"]
-            mess=f"||{views}|| personne on vue l'annonce \nAnnonce :\n{announcement}"
+            mess=f"```{views}``` personne on vue l'annonce \nAnnonce :\n{announcement}"
             return await ctx.send(mess)
 
     @commands.hybrid_command(name="debug_yokai")
@@ -1025,5 +1025,22 @@ class Admin_command(commands.Cog):
             f"{len(updates)} Médallium(s)."
             + (f" {unchanged} déjà au rang demandé." if unchanged else "")
         )
+
+    sup_event=Literal["boost_bkai","boost_shop"]
+    @commands.hybrid_command(name="start_sup_event")
+    @Check.is_in_dev_team()
+    async def switch_sup_event(self, ctx:commands.Context,event_arg:sup_event):
+        sup_events = data.current_event.setdefault("event_sup", [])
+        if event_arg in sup_events:
+            sup_events.remove(event_arg)
+            texte="supprimé"
+        else:
+            sup_events.append(event_arg)
+            texte="ajouté"
+        data.save_json("./files/current_event.json", data.current_event)
+        return await ctx.send(f"l'event {event_arg} a bien été {texte}")
+
+
+            
 async def setup(bot : commands.Bot ) -> None:
     await bot.add_cog(Admin_command(bot))

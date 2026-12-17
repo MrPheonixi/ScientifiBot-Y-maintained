@@ -56,6 +56,8 @@ if True: #flemme of removing all this tab
 
             elif daily_item_type == 'yo-kai':
                 weights=data.daily_shop["daily_shop_proba_yokai"].copy() #will do a bingo-kai roll, but with better luck
+                if "boost_shop" in data.current_event.get("event_sup", []):
+                    weights = data.daily_shop["daily_shop_proba_boost"].copy()
                 class_choice = data.yokai_data[random.choices(data.class_list, weights=weights, k=1)[0]]
                 while class_choice["class_name"] in data.blacklist["rang"]:
                     class_choice = data.yokai_data[random.choices(data.class_list, weights=weights, k=1)[0]]
@@ -143,7 +145,7 @@ class shop(commands.Cog):
             embed.add_field(name=f"{item} X{amount}", 
                             value=f"Prix: {price} orbes\nDescription: {description}", 
                             inline=False)
-            embed.set_footer(text=f"Page {page}/{len(actual_shop.keys())}")
+            embed.set_footer(text=f"Page {page}/{len(actual_shop.keys())-1}")
         return await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="buy")
@@ -156,7 +158,9 @@ class shop(commands.Cog):
         item_name = None
         item_info = None
 
-        for page_items in actual_shop.values():
+        for page_name, page_items in actual_shop.items():
+            if not page_name.startswith("page "):
+                continue
             for key, value in page_items.items():
                 if key.strip().casefold() == normalized_item:
                     item_name = key
@@ -172,7 +176,6 @@ class shop(commands.Cog):
         price = item_info.get("price", 0)
         rang = item_info.get("rang", "obj")
         quantity = item_info.get("quantity", 1)
-
         if user_balance < price:
             embed_poor = discord.Embed(title="Erreur", description=f"Vous n'avez pas assez d'orbes pour acheter {item_name}.", color=discord.Color.red())
             embed_poor.set_footer(text=f"vous avez {user_balance}/{price} orbes")
@@ -242,7 +245,13 @@ class shop(commands.Cog):
 
 
         balance = await eco.get_balance(ctx.author.id) #get the balance
-        price = bag["daily_shop_data"][3] #get the price
+        token_expiry = data.shop_item.get("info", {}).get("active_token", {}).get(str(ctx.author.id))
+        token_active = token_expiry is not None and token_expiry > time.time()
+        if token_expiry is not None and not token_active:
+            del data.shop_item["info"]["active_token"][str(ctx.author.id)]
+            data.save_json("./files/shop.json", data.shop_item)
+
+        price = 0 if token_active else bag["daily_shop_data"][3]
 
         if bag["daily_shop_data"][0] == True:   #check if the item was already bough
             embed = discord.Embed(
@@ -292,6 +301,8 @@ class shop(commands.Cog):
                             )
                             item_embed.add_field(name="Mhh, voici quelques informations 📜", inline=False, value=f"> {item_desc}")
                             item_embed.set_footer(text=f"Achat quotidien réalisé!")
+                            if token_active:
+                                item_embed.add_field(value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
                             await eco.add(ctx.author.id, -price)
                             bag["daily_shop_data"][0] = True
                             await Cf.save_bag(bag,ctx.author.id)
@@ -321,6 +332,8 @@ class shop(commands.Cog):
                     item_embed.add_field(name="Mhh, voici quelques informations 📜", inline=False, value=f"> {item_desc}")
                     
                     item_embed.set_footer(text=f"Achat quotidien réalisé!")
+                    if token_active:
+                        item_embed.add_field(value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
                     await eco.add(ctx.author.id, -price)
                     bag["daily_shop_data"][0] = True
                     await Cf.save_bag(bag,ctx.author.id)
@@ -370,6 +383,8 @@ class shop(commands.Cog):
                 bag["daily_shop_data"][0] = True
                 await Cf.save_bag(bag,ctx.author.id)
                 coin_embed.set_footer(text=f"Achat quotidien réalisé!")
+                if token_active:
+                    coin_embed.add_field(value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
                 return await ctx.send(embed=coin_embed)
             
             elif bag["daily_shop_data"][2] == "yokai":
@@ -441,6 +456,8 @@ class shop(commands.Cog):
                 bag["daily_shop_data"][0] = True      #the item can be bough only one time/day
                 await Cf.save_bag(bag,ctx.author.id)
                 yokai_embed.set_footer(text=f"Achat quotidien réalisé!")
+                if token_active:
+                    yokai_embed.add_field(value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
 
                 return await ctx.send(embed=yokai_embed)
 
