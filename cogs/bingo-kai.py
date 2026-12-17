@@ -406,6 +406,8 @@ class Bingo_kai(commands.Cog):
             if iscooldown == True:
                 #when is the last claim ?
                 last_claim = int(brute_inventory["last_claim"])
+                token_expiry = data.shop_item.get("info", {}).get("active_token", {}).get(str(ctx.author.id))
+                token_active = token_expiry is not None and token_expiry > time.time()
 
                 #is 1h30 past last claim ?
                 #or is it 1h when executed in the support or partner server ?
@@ -423,6 +425,12 @@ class Bingo_kai(commands.Cog):
                         cooldown_str = "1h20"
                         cooldown -= 600
 
+                if token_active:
+                    cooldown -= 900
+                    if cooldown >= 3600:
+                        cooldown_str = f"{cooldown // 3600}h{(cooldown % 3600) // 60:02d}"
+                    else:
+                        cooldown_str = f"{cooldown // 60}min"
 
                 if not time.time() >= last_claim + cooldown:
                     minimum_time_to_claim = last_claim + cooldown
@@ -633,7 +641,10 @@ class Bingo_kai(commands.Cog):
             await ctx.send(embed=streak_embed)
     
         #choose to give or not the coin
-        winning_bingo_kai = random.choices([True, False], weights = [0.05,0.95])[0]
+
+        token_expiry = data.shop_item.get("info", {}).get("active_token", {}).get(str(ctx.author.id))
+        winning_chance = 0.15 if token_expiry is not None and token_expiry > time.time() else 0.05
+        winning_bingo_kai = random.choices([True, False], weights=[winning_chance, 1 - winning_chance])[0]
 
         if winning_bingo_kai:
             winning_bkai_embed = discord.Embed(
