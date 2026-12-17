@@ -302,7 +302,7 @@ class shop(commands.Cog):
                             item_embed.add_field(name="Mhh, voici quelques informations 📜", inline=False, value=f"> {item_desc}")
                             item_embed.set_footer(text=f"Achat quotidien réalisé!")
                             if token_active:
-                                item_embed.add_field(value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
+                                item_embed.add_field(name="token info",value=f"Votre token reste utilisable jusqu'à <t:{int(token_expiry)}:R>.")
                             await eco.add(ctx.author.id, -price)
                             bag["daily_shop_data"][0] = True
                             await Cf.save_bag(bag,ctx.author.id)
