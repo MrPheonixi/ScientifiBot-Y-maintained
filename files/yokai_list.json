@@ -1255,5 +1255,12 @@
         "Poisson pané",
         "Seigneur des patates"
     ]
-  }
+  },
+  "Hivernal": {
+      "class_name": "Autre",
+      "class_id": "Autre",
+      "color": "#2aff00",
+      "yokai_list": [
+      ]
+    }
 }

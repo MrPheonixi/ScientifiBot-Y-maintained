@@ -27,7 +27,7 @@ async def class_autcomplete(interaction : discord.Interaction, current : str) ->
     return list
 
 async def event_autcomplete(interaction : discord.Interaction, current : str) -> list[app_commands.Choice[str]] :
-    choices = ["Halloween", "Noël", "St-Valentin", "Printemps", "Pâques", "Estival","Automne"]
+    choices = ["Halloween", "Noël", "St-Valentin", "Printemps", "Pâques", "Estival","Automne", "Hivernal"]
     list = [
         app_commands.Choice(name=choices, value=choices)
         for choices in choices if current.lower() in choices.lower()
